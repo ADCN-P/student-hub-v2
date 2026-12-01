@@ -1,0 +1,84 @@
+/* ---------- Basic settings ---------- */
+:root {
+  --navy: #0b2545;
+  --sky: #13a4e6;
+  --light: #f4f7fb;
+  --text: #1c2733;
+  --border: #d9e2ec;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--light);
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* ---------- Top bar ---------- */
+.site-header {
+  background: var(--navy);
+  padding: 14px 5%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.site-name {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a {
+  color: #dbe9f6;
+  text-decoration: none;
+  margin-right: 18px;
+  padding: 6px 0;
+  display: inline-block;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: #fff;
+  border-bottom: 3px solid var(--sky);
+}
+
+/* ---------- Main content (wide) ---------- */
+main {
+  width: 100%;
+  max-width: 1400px;
+  padding: 32px 5%;
+}
+
+h1 { color: var(--navy); font-size: 2rem; margin: 0 0 8px; }
+h2 { color: var(--navy); font-size: 1.4rem; margin-top: 28px; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--sky);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin: 16px 0;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 20px 5%;
+  color: #5b6b7c;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  h1 { font-size: 1.6rem; }
+  .site-nav a { margin-right: 12px; }
+}
