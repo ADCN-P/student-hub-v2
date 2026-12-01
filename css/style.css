@@ -82,3 +82,28 @@ h2 { color: var(--navy); font-size: 1.4rem; margin-top: 28px; }
   h1 { font-size: 1.6rem; }
   .site-nav a { margin-right: 12px; }
 }
+/* ---------- Sign-in area ---------- */
+.auth-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-name {
+  color: #dbe9f6;
+  font-size: 0.95rem;
+}
+
+.auth-btn {
+  background: var(--sky);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.auth-btn:hover {
+  background: #0f8fc9;
+}
