@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIT 1st Semester — Computer Fundamentals & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--navy:#0f172a;--blue:#0284c7;--slate:#334155;--muted:#64748b;--light:#f8fafc;--line:#cbd5e1;--pale:#f0f9ff;--amber:#fffbeb;--gold:#f59e0b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#dbe4ee;color:var(--slate);font-family:Inter,Arial,sans-serif}
+body{padding:24px 0}
+.slide-container{width:1280px;height:720px;overflow:hidden;box-sizing:border-box;position:relative;margin:0 auto 24px;background:#fff;padding:0 64px 34px;page-break-after:always;box-shadow:0 12px 35px rgba(15,23,42,.14)}
+.cover,.closing{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:76px 90px}
+.cover:before,.closing:before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border:1px solid rgba(56,189,248,.24);border-radius:50%;box-shadow:0 0 0 48px rgba(2,132,199,.06),0 0 0 96px rgba(2,132,199,.04)}
+.cover:after,.closing:after{content:"";position:absolute;right:125px;bottom:-170px;width:380px;height:380px;border:1px solid rgba(56,189,248,.22);border-radius:50%}
+.cover .eyebrow,.closing .eyebrow{color:#7dd3fc;text-transform:uppercase;letter-spacing:3px;font-weight:700;font-size:16px}
+.cover h1,.closing h1{font-family:"Plus Jakarta Sans",sans-serif;font-size:54px;line-height:1.12;max-width:850px;margin:22px 0 18px;color:#fff}
+.cover .subtitle{font-size:23px;color:#cbd5e1;line-height:1.5;max-width:800px}
+.accent-line{height:6px;width:120px;background:var(--blue);margin:26px 0;border-radius:6px}
+.cover .meta{margin-top:24px;color:#cbd5e1;font-size:17px}
+.header{height:68px;margin:0 -64px 24px;background:var(--blue);display:flex;align-items:center;justify-content:space-between;padding:0 64px;color:#fff}
+.header .chapter{font-size:15px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}
+.header .slide-no{font-size:14px;font-weight:600;opacity:.9}
+h2{font-family:"Plus Jakarta Sans",sans-serif;font-size:32px;line-height:1.15;margin:0 0 16px;color:var(--navy)}
+h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;margin:0 0 10px;color:var(--navy)}
+p{font-size:18px;line-height:1.45;margin:0 0 12px}
+ul,ol{margin:8px 0 0;padding-left:24px}
+li{font-size:18px;line-height:1.4;margin:7px 0}
+strong{color:#0f172a}
+.definition{font-size:19px;line-height:1.45;border-left:4px solid var(--blue);padding:12px 16px;background:var(--pale);border-radius:0 8px 8px 0;margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--light);border:1px solid #e2e8f0;border-top:4px solid var(--blue);border-radius:8px;padding:17px 18px;min-height:100px}
+.card h3{font-size:18px;display:flex;gap:10px;align-items:center}
+.card h3 i{color:var(--blue);font-size:20px}
+.card p,.card li{font-size:16px;line-height:1.38}
+.card ul{padding-left:19px}
+.callout{background:var(--pale);border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 8px 8px 0;font-size:17px;line-height:1.4}
+.urdu{position:absolute;left:64px;right:64px;bottom:24px;background:var(--amber);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 7px 7px 0;font-size:15px;line-height:1.35;color:#78350f}
+.content{padding-bottom:72px}
+table{width:100%;border-collapse:collapse;margin:12px 0 14px;font-size:18px}
+th{background:#e2e8f0;color:#0f172a;text-align:left;font-weight:700}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+td{background:#fff}
+.small{font-size:15px;color:var(--muted)}
+.step{display:flex;gap:12px;align-items:flex-start;margin:9px 0}
+.num{background:var(--blue);color:#fff;min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step p{margin:0;font-size:17px}
+.symbol{border:2px solid #7c9ec7;background:#eff6ff;border-radius:24px;text-align:center;padding:12px 10px;font-weight:700;color:#1e3a5f}
+.symbol.process{border-radius:4px;background:#ecfdf5;border-color:#34a06b;color:#166534}
+.symbol.decision{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:0;border-radius:0;background:#fef3c7;color:#92400e;padding:24px 5px}
+.symbol.io{transform:skew(-12deg);border-radius:3px;background:#f5f3ff;border-color:#8b5cf6;color:#5b21b6}
+.flowrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0}
+.arrow{color:var(--blue);font-size:22px}
+.icon-big{font-size:42px;color:var(--blue);margin-bottom:10px}
+.kicker{font-size:14px;text-transform:uppercase;letter-spacing:1.2px;color:var(--blue);font-weight:700;margin-bottom:8px}
+.code{font-family:Consolas,monospace;background:#0f172a;color:#dbeafe;border-radius:8px;padding:16px 20px;font-size:20px;line-height:1.6}
+.footer-note{position:absolute;bottom:5px;right:64px;color:#94a3b8;font-size:11px}
+@media print{html,body{background:#fff;padding:0}.slide-container{margin:0;box-shadow:none;page-break-after:always}}
+</style>
+</head>
+<body>
+<section class="slide-container cover">
+  <div class="eyebrow"><i class="fa-solid fa-graduation-cap"></i> DIT • First Semester</div>
+  <h1>Computer Fundamentals<br>& Information Technology</h1>
+  <div class="accent-line"></div>
+  <div class="subtitle">Teaching presentation • Definitions • Explanations • Examples • Roman Urdu summaries</div>
+  <div class="meta"><i class="fa-solid fa-book-open"></i> Six syllabus sections | Computer concepts made practical</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">01 • Introduction to IT</div><div class="slide-no">02</div></div>
+  <h2><i class="fa-solid fa-network-wired" style="color:#0284c7"></i> What is Information Technology?</h2>
+  <div class="definition"><strong>Definition:</strong> Information Technology (IT) is the use of computers, software, networks and electronic systems to collect, process, store, protect and communicate information.</div>
+  <div class="grid two">
+    <div class="card"><h3><i class="fa-solid fa-gears"></i> What IT combines</h3><ul><li>Computer hardware</li><li>Software and applications</li><li>Databases and stored records</li><li>Communication networks</li></ul></div>
+    <div class="card"><h3><i class="fa-solid fa-building-columns"></i> Where IT is used</h3><ul><li>Colleges: student records and lectures</li><li>Banks: electronic transactions</li><li>Hospitals: patient records</li><li>Businesses: email and accounts</li></ul></div>
+  </div>
+  <div class="callout" style="margin-top:16px"><strong>Example:</strong> A college uses a computer to store student information, prepare results and send notices to students.</div>
+  <div class="urdu"><strong>Roman Urdu:</strong> IT ka matlab computers, software aur networks ko use karke data collect, process, store aur share karna hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">01 • Introduction to IT</div><div class="slide-no">03</div></div>
+  <h2><i class="fa-solid fa-database" style="color:#0284c7"></i> Data and Types of Data</h2>
+  <div class="definition"><strong>Definition:</strong> Data consists of raw facts, figures, symbols, observations or measurements that have not yet been processed into meaningful information.</div>
+  <div class="grid three">
+    <div class="card"><h3><i class="fa-solid fa-hashtag"></i> Numeric</h3><p>Numbers and measurements.</p><p><strong>Examples:</strong> 25, 100, 3.5, marks.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-font"></i> Text / Alphabetic</h3><p>Letters, words and written details.</p><p><strong>Examples:</strong> Names, addresses, book titles.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-image"></i> Image / Graphic</h3><p>Visual information.</p><p><strong>Examples:</strong> Photos, maps, diagrams.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-volume-high"></i> Audio</h3><p>Sound stored digitally.</p><p><strong>Examples:</strong> Voice notes, songs, recorded lectures.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-video"></i> Video</h3><p>Moving visuals, often with sound.</p><p><strong>Examples:</strong> Movies, CCTV, online lessons.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-folder-open"></i> Mixed data</h3><p>A record may combine multiple forms.</p><p><strong>Example:</strong> A student profile with name, marks and photo.</p></div>
+  </div>
+  <div class="urdu"><strong>Roman Urdu:</strong> Data raw facts hotay hain, jaise students ke marks, names, photographs aur recordings. Data mukhtalif forms mein ho sakta hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">01 • Introduction to IT</div><div class="slide-no">04</div></div>
+  <h2><i class="fa-solid fa-chart-column" style="color:#0284c7"></i> Information: Data with Meaning</h2>
+  <div class="definition"><strong>Definition:</strong> Information is data that has been processed, organized or interpreted so that it becomes meaningful and useful.</div>
+  <div class="grid two">
+    <div class="card"><h3><i class="fa-solid fa-list-ol"></i> Raw Data</h3><div class="code">65, 75, 80, 90</div><p style="margin-top:12px">These numbers alone do not explain the result.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-lightbulb"></i> Processed Information</h3><div class="code">Average = 77.5</div><p style="margin-top:12px">The result summarizes the four marks in a useful way.</p></div>
+  </div>
+  <table><tr><th>Data</th><th>Information</th></tr><tr><td>Daily sales figures</td><td>A report showing total monthly sales</td></tr><tr><td>Individual student marks</td><td>Class average or position list</td></tr></table>
+  <div class="urdu"><strong>Roman Urdu:</strong> Jab raw data ko process karke meaningful result nikala jata hai, to usay information kehte hain.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">01 • Introduction to IT</div><div class="slide-no">05</div></div>
+  <h2><i class="fa-solid fa-screwdriver-wrench" style="color:#0284c7"></i> Troubleshooting Concepts</h2>
+  <div class="definition"><strong>Definition:</strong> Troubleshooting is the systematic process of identifying, diagnosing and resolving problems in computer hardware, software or networks.</div>
+  <div class="grid two">
+    <div>
+      <div class="step"><div class="num">1</div><p><strong>Identify the problem</strong><br>Understand exactly what is not working.</p></div>
+      <div class="step"><div class="num">2</div><p><strong>Check the basics</strong><br>Check power, cables, connections and settings.</p></div>
+      <div class="step"><div class="num">3</div><p><strong>Find the possible cause</strong><br>Look at error messages or recent changes.</p></div>
+      <div class="step"><div class="num">4</div><p><strong>Apply a solution</strong><br>Restart, reconnect, update or replace if appropriate.</p></div>
+      <div class="step"><div class="num">5</div><p><strong>Test the result</strong><br>Confirm whether the problem is solved.</p></div>
+      <div class="step"><div class="num">6</div><p><strong>Document</strong><br>Record the cause and solution when useful.</p></div>
+    </div>
+    <div>
+      <table><tr><th>Problem</th><th>Possible first check</th></tr><tr><td>Computer will not start</td><td>Power cable and outlet</td></tr><tr><td>No display</td><td>Monitor and display cable</td></tr><tr><td>No Internet</td><td>Wi-Fi, router, network settings</td></tr><tr><td>Slow computer</td><td>Running apps, storage, malware</td></tr><tr><td>Printer not printing</td><td>Power, paper, ink/toner, connection</td></tr></table>
+    </div>
+  </div>
+  <div class="urdu"><strong>Roman Urdu:</strong> Troubleshooting ka matlab problem ko identify karna, wajah maloom karna aur step-by-step solution apply karke test karna hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">02 • Computer Hardware</div><div class="slide-no">06</div></div>
+  <h2><i class="fa-solid fa-computer" style="color:#0284c7"></i> Computer Assembly: Overview</h2>
+  <div class="definition"><strong>Definition:</strong> Computer assembly is the process of installing and connecting computer components to build a functioning computer system.</div>
+  <div class="grid three">
+    <div class="card"><h3><i class="fa-solid fa-microchip"></i> Motherboard</h3><p>Main circuit board that connects the components.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-brain"></i> CPU</h3><p>Executes instructions and processes data.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-memory"></i> RAM</h3><p>Temporary working memory for active programs.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-hard-drive"></i> Storage drive</h3><p>Stores the operating system, programs and files.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-plug"></i> PSU</h3><p>Converts electricity into suitable power for components.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-fan"></i> Cooling + case</h3><p>Cooling helps prevent overheating; the case houses and protects parts.</p></div>
+  </div>
+  <div class="urdu"><strong>Roman Urdu:</strong> Computer assembly mein motherboard, processor, RAM, storage aur doosray parts ko sahi jagah install aur connect kiya jata hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">02 • Computer Hardware</div><div class="slide-no">07</div></div>
+  <h2><i class="fa-solid fa-list-check" style="color:#0284c7"></i> Computer Assembly: Step by Step</h2>
+  <div class="grid two">
+    <div>
+      <div class="step"><div class="num">1</div><p><strong>Prepare the workspace</strong><br>Switch off and unplug equipment; use a clean surface and anti-static precautions.</p></div>
+      <div class="step"><div class="num">2</div><p><strong>Install the CPU</strong><br>Align socket markings and follow the motherboard instructions. Avoid touching contacts.</p></div>
+      <div class="step"><div class="num">3</div><p><strong>Install RAM</strong><br>Align the notch with the slot and press into place as directed.</p></div>
+      <div class="step"><div class="num">4</div><p><strong>Mount the motherboard</strong><br>Use the correct mounting points and standoffs.</p></div>
+    </div>
+    <div>
+      <div class="step"><div class="num">5</div><p><strong>Install storage and PSU</strong><br>Secure the SSD/HDD and power supply in their designated positions.</p></div>
+      <div class="step"><div class="num">6</div><p><strong>Connect cables</strong><br>Connect motherboard power, CPU power, storage, fans and front-panel cables according to manuals.</p></div>
+      <div class="step"><div class="num">7</div><p><strong>Test and install software</strong><br>Recheck connections, power on, confirm memory/storage detection, then install OS and drivers.</p></div>
+      <div class="callout" style="margin-top:14px"><strong><i class="fa-solid fa-triangle-exclamation"></i> Safety:</strong> Work with power disconnected. Never open the PSU itself; dangerous voltages may remain inside.</div>
+    </div>
+  </div>
+  <div class="urdu"><strong>Roman Urdu:</strong> Assembly ke dauran power disconnect rakhein, parts ko ehtiyat se lagayein, cables check karein, phir system test karke OS aur drivers install karein.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">03 • Storage Devices</div><div class="slide-no">08</div></div>
+  <h2><i class="fa-solid fa-memory" style="color:#0284c7"></i> Primary / Main Memory</h2>
+  <div class="definition"><strong>Definition:</strong> Primary memory is memory directly accessible to the CPU for holding data and instructions needed during processing.</div>
+  <div class="grid three">
+    <div class="card"><h3><i class="fa-solid fa-bolt"></i> RAM</h3><p><strong>Random Access Memory</strong></p><ul><li>Usually volatile</li><li>Read and write</li><li>Holds active working data</li></ul><p><strong>Example:</strong> Browser data while it is open.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-shield-halved"></i> ROM</h3><p><strong>Read-Only Memory</strong></p><ul><li>Non-volatile</li><li>Retains contents without power</li><li>Traditionally stores firmware</li></ul><p><strong>Example:</strong> Startup firmware.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-gauge-high"></i> Cache</h3><p>Small, very fast memory in or near the CPU.</p><ul><li>Stores frequently used data/instructions</li><li>Reduces access time</li></ul><p><strong>Example:</strong> Frequently needed instructions kept near the processor.</p></div>
+  </div>
+  <table><tr><th>Feature</th><th>RAM</th><th>ROM / Firmware memory</th></tr><tr><td>Volatility</td><td>Usually volatile</td><td>Non-volatile</td></tr><tr><td>Main purpose</td><td>Active working data</td><td>Persistent instructions / firmware</td></tr><tr><td>Writing</td><td>Read and write</td><td>Depends on ROM or flash type</td></tr></table>
+  <div class="urdu"><strong>Roman Urdu:</strong> Primary memory processing ke waqt CPU ko zaroori data aur instructions deti hai. RAM temporary hoti hai, jabke ROM/firmware power off honay par bhi rehti hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">03 • Storage Devices</div><div class="slide-no">09</div></div>
+  <h2><i class="fa-solid fa-hard-drive" style="color:#0284c7"></i> Secondary / Auxiliary Storage</h2>
+  <div class="definition"><strong>Definition:</strong> Secondary storage is non-volatile storage used to keep programs, documents, media and other data for long-term use.</div>
+  <div class="grid three">
+    <div class="card"><h3><i class="fa-solid fa-compact-disc"></i> HDD</h3><p>Stores data magnetically on rotating disks. Common for large-capacity storage.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-bolt"></i> SSD</h3><p>Uses flash memory and has no moving parts. Generally faster than a traditional HDD.</p></div>
+    <div class="card"><h3><i class="fa-brands fa-usb"></i> USB flash drive</h3><p>Portable device used to transfer files between computers.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-sd-card"></i> Memory card</h3><p>Small flash storage used in cameras, phones and portable devices.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-compact-disc"></i> Optical discs</h3><p>CDs, DVDs and Blu-ray discs store data using optical technology.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-box-archive"></i> Common uses</h3><p>Saving documents, photos, videos, applications, backups and operating systems.</p></div>
+  </div>
+  <table><tr><th>Feature</th><th>Primary memory</th><th>Secondary storage</th></tr><tr><td>Access</td><td>Directly accessible to CPU</td><td>Accessed through storage interfaces/controllers</td></tr><tr><td>Speed / capacity</td><td>Generally faster, usually smaller</td><td>Generally slower than RAM, usually larger</td></tr><tr><td>Examples</td><td>RAM, ROM, cache</td><td>HDD, SSD, USB, optical disc</td></tr></table>
+  <div class="urdu"><strong>Roman Urdu:</strong> Secondary storage files aur programs ko long-term ke liye save karti hai. Computer band honay ke baad bhi aam tor par data mehfooz rehta hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">04 • Microprocessor</div><div class="slide-no">10</div></div>
+  <h2><i class="fa-solid fa-microchip" style="color:#0284c7"></i> Introduction to Microprocessor</h2>
+  <div class="definition"><strong>Definition:</strong> A microprocessor is a programmable electronic integrated circuit that performs arithmetic, logical, control and data-processing operations according to instructions.</div>
+  <p>The main processor in a computer is commonly called the <strong>CPU</strong>. It executes instructions, performs calculations, compares values and coordinates operations with other components.</p>
+  <div class="grid four" style="margin-top:18px">
+    <div class="card"><h3><i class="fa-solid fa-calculator"></i> ALU</h3><p>Arithmetic Logic Unit: addition, subtraction and logical comparisons.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-sliders"></i> Control Unit</h3><p>Coordinates instruction execution and data movement.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-memory"></i> Registers</h3><p>Very fast internal locations for instructions, addresses and results.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-clock"></i> Clock</h3><p>Provides timing signals that coordinate processor operations.</p></div>
+  </div>
+  <div class="callout" style="margin-top:18px"><strong>Applications:</strong> Desktop computers, laptops, vehicles, industrial controls, medical equipment and many electronic devices.</div>
+  <div class="urdu"><strong>Roman Urdu:</strong> Microprocessor aik programmable electronic chip hai jo instructions execute, calculations aur comparisons karti hai aur computer ke operations coordinate karti hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">04 • Microprocessor</div><div class="slide-no">11</div></div>
+  <h2><i class="fa-solid fa-arrows-rotate" style="color:#0284c7"></i> The Fetch–Decode–Execute Cycle</h2>
+  <p>The processor repeats a basic cycle to carry out instructions. Modern CPUs use more advanced overlapping and parallel techniques, but this model is useful for learning.</p>
+  <div class="flowrow">
+    <div class="card" style="width:235px;text-align:center"><div class="icon-big"><i class="fa-solid fa-download"></i></div><h3>1. Fetch</h3><p>Retrieve an instruction from memory.</p></div>
+    <i class="fa-solid fa-arrow-right arrow"></i>
+    <div class="card" style="width:235px;text-align:center"><div class="icon-big"><i class="fa-solid fa-magnifying-glass"></i></div><h3>2. Decode</h3><p>Interpret what the instruction requires.</p></div>
+    <i class="fa-solid fa-arrow-right arrow"></i>
+    <div class="card" style="width:235px;text-align:center"><div class="icon-big"><i class="fa-solid fa-play"></i></div><h3>3. Execute</h3><p>Perform the required operation.</p></div>
+  </div>
+  <div class="flowrow">
+    <i class="fa-solid fa-arrow-down arrow"></i>
+    <div class="callout" style="max-width:720px"><strong>4. Store / Write back:</strong> Save the result to a register or memory location when required, then continue with the next instruction.</div>
+  </div>
+  <div class="callout"><strong>Simple example:</strong> To calculate 5 + 3, the processor fetches the instruction, decodes it as an addition, executes it in the ALU, and stores the result 8.</div>
+  <div class="urdu"><strong>Roman Urdu:</strong> CPU pehle instruction fetch karta hai, phir usay decode karta hai, operation execute karta hai aur zaroorat par result store karta hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">05 • Software, Design & Algorithms</div><div class="slide-no">12</div></div>
+  <h2><i class="fa-solid fa-diagram-project" style="color:#0284c7"></i> Flowcharts</h2>
+  <div class="definition"><strong>Definition:</strong> A flowchart is a graphical representation of an algorithm or process using standardized symbols connected by arrows.</div>
+  <p>Flowcharts show the sequence of steps and help programmers plan logic before writing code.</p>
+  <div class="grid four" style="margin-top:16px">
+    <div class="card"><div class="symbol">Start / End</div><p style="margin-top:12px"><strong>Terminator:</strong> Oval shape; marks beginning or end.</p></div>
+    <div class="card"><div class="symbol process">Process</div><p style="margin-top:12px"><strong>Process:</strong> Rectangle; an action or calculation.</p></div>
+    <div class="card"><div class="symbol decision">Decision</div><p style="margin-top:12px"><strong>Decision:</strong> Diamond; a Yes/No or True/False condition.</p></div>
+    <div class="card"><div class="symbol io">Input / Output</div><p style="margin-top:12px"><strong>Input/Output:</strong> Parallelogram; receives or displays data.</p></div>
+  </div>
+  <div class="flowrow">
+    <div class="symbol">Start</div><i class="fa-solid fa-arrow-right arrow"></i><div class="symbol io">Input A, B</div><i class="fa-solid fa-arrow-right arrow"></i><div class="symbol process">Sum = A + B</div><i class="fa-solid fa-arrow-right arrow"></i><div class="symbol io">Display Sum</div><i class="fa-solid fa-arrow-right arrow"></i><div class="symbol">End</div>
+  </div>
+  <div class="urdu"><strong>Roman Urdu:</strong> Flowchart kisi algorithm ya process ko symbols aur arrows ki madad se visually dikhata hai, taake steps samajhna asaan ho.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">05 • Software, Design & Algorithms</div><div class="slide-no">13</div></div>
+  <h2><i class="fa-solid fa-code" style="color:#0284c7"></i> Programming Languages and Their Types</h2>
+  <div class="definition"><strong>Definition:</strong> A programming language is a formal language used to write instructions that a computer can execute directly or after translation.</div>
+  <div class="grid three">
+    <div class="card"><h3><i class="fa-solid fa-1"></i> Machine Language</h3><ul><li>Binary instructions using 0s and 1s</li><li>Executed directly by the processor</li><li>Hardware-dependent and difficult for humans</li></ul><p><strong>Example:</strong> A binary instruction bit pattern.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-terminal"></i> Assembly Language</h3><ul><li>Uses mnemonic symbols</li><li>Usually hardware-specific</li><li>Requires an assembler</li></ul><p><strong>Example:</strong> <code>MOV AX, 5</code></p></div>
+    <div class="card"><h3><i class="fa-solid fa-laptop-code"></i> High-Level Language</h3><ul><li>More readable for humans</li><li>Often easier to maintain</li><li>Usually needs translation/runtime support</li></ul><p><strong>Examples:</strong> Python, Java, C++, JavaScript, C#.</p></div>
+  </div>
+  <div class="code" style="margin-top:18px">MOV AX, 5<br>ADD AX, 3</div>
+  <p class="small" style="margin-top:8px">These assembly instructions use mnemonics; an assembler translates them for the target processor architecture.</p>
+  <div class="urdu"><strong>Roman Urdu:</strong> Machine language binary hoti hai, assembly mnemonic instructions use karti hai, aur high-level languages humans ke liye comparatively easy hoti hain.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">05 • Software, Design & Algorithms</div><div class="slide-no">14</div></div>
+  <h2><i class="fa-solid fa-file-code" style="color:#0284c7"></i> Compiler, Interpreter and Assembler</h2>
+  <div class="grid three">
+    <div class="card"><h3><i class="fa-solid fa-gears"></i> Compiler</h3><p><strong>Definition:</strong> Translates source code into target code, such as machine code or an intermediate representation.</p><ul><li>Often translates before execution</li><li>Can report compilation errors</li><li>May produce an executable or object code</li></ul><p><strong>Example:</strong> Compiling a C program.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-play-circle"></i> Interpreter</h3><p><strong>Definition:</strong> Executes source code or intermediate code through runtime interpretation.</p><ul><li>Useful for interactive development</li><li>Can provide rapid feedback</li><li>Implementation details vary</li></ul><p><strong>Example:</strong> Python is commonly taught as interpreted; it normally uses bytecode and a virtual machine.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-language"></i> Assembler</h3><p><strong>Definition:</strong> Converts assembly-language instructions into machine code or object code.</p><ul><li>Translates mnemonics</li><li>Targets a specific architecture</li><li>Produces encoded instructions</li></ul><p><strong>Example:</strong> Translating <code>ADD</code> and <code>MOV</code>.</p></div>
+  </div>
+  <table><tr><th>Feature</th><th>Compiler</th><th>Interpreter</th><th>Assembler</th></tr><tr><td>Input</td><td>High-level source code</td><td>Source or intermediate code</td><td>Assembly language</td></tr><tr><td>Main operation</td><td>Translate into target code</td><td>Execute at runtime</td><td>Translate into machine/object code</td></tr><tr><td>Typical context</td><td>C/C++ compilation</td><td>Scripting/runtime environments</td><td>Assembly programming</td></tr></table>
+  <div class="urdu"><strong>Roman Urdu:</strong> Compiler source code ko target code mein translate karta hai, interpreter runtime par code execute karta hai, aur assembler assembly instructions ko machine/object code mein badalta hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">06 • Productivity Software</div><div class="slide-no">15</div></div>
+  <h2><i class="fa-solid fa-briefcase" style="color:#0284c7"></i> What is Productivity Software?</h2>
+  <div class="definition"><strong>Definition:</strong> Productivity software is application software designed to help users create, organize, process, communicate and manage information more efficiently.</div>
+  <p>It supports everyday office, education and business tasks such as writing letters, calculating figures, preparing presentations, managing records and communicating.</p>
+  <div class="grid three" style="margin-top:16px">
+    <div class="card"><h3><i class="fa-solid fa-file-word"></i> Word Processing</h3><p><strong>Examples:</strong> Microsoft Word, Google Docs, LibreOffice Writer.</p><p><strong>Uses:</strong> Letters, reports, applications, assignments and notices.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-table-cells"></i> Spreadsheet</h3><p><strong>Examples:</strong> Excel, Google Sheets, LibreOffice Calc.</p><p><strong>Uses:</strong> Student marks, salaries, budgets and accounts.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-person-chalkboard"></i> Presentation</h3><p><strong>Examples:</strong> PowerPoint, Google Slides, Impress.</p><p><strong>Uses:</strong> Lectures, seminars, training and business presentations.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-database"></i> Database Software</h3><p><strong>Examples:</strong> Access, MySQL, PostgreSQL.</p><p><strong>Uses:</strong> Student records, library systems, employee records and inventory.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-envelope"></i> Communication</h3><p><strong>Examples:</strong> Outlook, Gmail, Teams, Zoom.</p><p><strong>Uses:</strong> Email, online meetings and collaboration.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-calendar-check"></i> Scheduling & Tasks</h3><p><strong>Uses:</strong> Calendars, reminders, meeting schedules and task management.</p><p><strong>Example:</strong> Coordinating a faculty meeting.</p></div>
+  </div>
+  <div class="urdu"><strong>Roman Urdu:</strong> Productivity software woh applications hain jo office, education aur business ke kaam ko fast, organized aur efficient banati hain.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">06 • Productivity Software</div><div class="slide-no">16</div></div>
+  <h2><i class="fa-solid fa-school" style="color:#0284c7"></i> Productivity Software in a College</h2>
+  <div class="grid two">
+    <div class="card"><h3><i class="fa-solid fa-file-lines"></i> Microsoft Word</h3><p>Prepare appointment letters, examination notices, reports and assignments.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-calculator"></i> Microsoft Excel</h3><p>Calculate students' marks, attendance summaries, salaries and budgets.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-display"></i> Microsoft PowerPoint</h3><p>Deliver classroom lectures using text, pictures, diagrams and examples.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-database"></i> MySQL</h3><p>Maintain structured student, fee, library and inventory records.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-at"></i> Email</h3><p>Send official messages, notices, documents and announcements.</p></div>
+    <div class="card"><h3><i class="fa-solid fa-calendar-days"></i> Calendar / Meetings</h3><p>Schedule classes, staff meetings, deadlines and events.</p></div>
+  </div>
+  <div class="callout" style="margin-top:16px"><strong>Advantages:</strong> Saves time, reduces repetitive work, improves document quality, makes calculations easier, supports teamwork and organizes information.</div>
+  <div class="urdu"><strong>Roman Urdu:</strong> College mein Word documents, Excel calculations, PowerPoint lectures, MySQL records aur email communication ke liye use hotay hain.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">Revision • Key Concepts</div><div class="slide-no">17</div></div>
+  <h2><i class="fa-solid fa-list-check" style="color:#0284c7"></i> Quick Revision</h2>
+  <table>
+    <tr><th>Topic</th><th>Key point to remember</th></tr>
+    <tr><td>Information Technology</td><td>Technology used to handle information</td></tr>
+    <tr><td>Data</td><td>Raw facts, figures and observations</td></tr>
+    <tr><td>Information</td><td>Processed, meaningful data</td></tr>
+    <tr><td>Troubleshooting</td><td>Finding and fixing problems systematically</td></tr>
+    <tr><td>Computer assembly</td><td>Installing and connecting hardware components</td></tr>
+    <tr><td>Primary memory</td><td>Memory used directly during processing</td></tr>
+    <tr><td>Secondary storage</td><td>Long-term storage for files and programs</td></tr>
+    <tr><td>Microprocessor</td><td>Programmable chip that executes instructions</td></tr>
+    <tr><td>Flowchart</td><td>Graphical representation of process logic</td></tr>
+    <tr><td>Compiler / Interpreter / Assembler</td><td>Translate code or execute instructions in different ways</td></tr>
+    <tr><td>Productivity software</td><td>Applications for common work and information tasks</td></tr>
+  </table>
+  <div class="urdu"><strong>Roman Urdu:</strong> Revision mein har topic ki definition, main purpose, types aur aik practical example yaad rakhain—sirf ratta nahi, concept samajhna zaroori hai.</div>
+</section>
+
+<section class="slide-container content">
+  <div class="header"><div class="chapter">Classroom Practice</div><div class="slide-no">18</div></div>
+  <h2><i class="fa-solid fa-clipboard-question" style="color:#0284c7"></i> Questions for Students</h2>
+  <div class="grid two">
+    <div class="card"><h3><i class="fa-solid fa-circle-question"></i> Short-answer questions</h3><ol><li>Define IT and give three examples.</li><li>Differentiate between data and information.</li><li>What is troubleshooting? Describe its steps.</li><li>Name five components used in computer assembly.</li><li>Differentiate between RAM, ROM and secondary storage.</li></ol></div>
+    <div class="card"><h3><i class="fa-solid fa-pen-to-square"></i> Understanding questions</h3><ol start="6"><li>Explain the main functions of a microprocessor.</li><li>Draw a flowchart to add two numbers.</li><li>Differentiate machine, assembly and high-level languages.</li><li>Compare compiler, interpreter and assembler.</li><li>Name four productivity software categories and their uses.</li></ol></div>
+  </div>
+  <div class="callout" style="margin-top:20px"><strong>Teaching activity:</strong> Ask students to explain one concept in their own words and give a real-life example from college or home.</div>
+  <div class="urdu"><strong>Roman Urdu:</strong> Students se kahain ke jawab apne alfaaz mein dein aur har definition ke saath apni zindagi se aik example bhi batayein.</div>
+</section>
+
+<section class="slide-container closing">
+  <div class="eyebrow"><i class="fa-solid fa-check-circle"></i> End of Presentation</div>
+  <h1>Understand the concept.<br>Connect it to real life.</h1>
+  <div class="accent-line"></div>
+  <p style="font-size:22px;color:#cbd5e1;max-width:760px;line-height:1.5">Computer fundamentals become easier when students connect definitions to practical examples, observe the hardware, and explain ideas in their own words.</p>
+  <div class="meta" style="margin-top:28px"><i class="fa-solid fa-graduation-cap"></i> DIT 1st Semester • Computer Fundamentals & Information Technology</div>
+</section>
+</body>
+</html>
