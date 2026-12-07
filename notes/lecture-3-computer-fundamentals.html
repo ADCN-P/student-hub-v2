@@ -410,6 +410,24 @@ ADD AX, 3</code></pre>
     </div>
     <p class="roman-urdu"><strong>Roman Urdu:</strong> Jawab apne alfaaz mein dein aur har definition ke saath apni zindagi se aik example bhi batayein.</p>
 
+    <section class="engage" id="engage" data-post-id="lecture-3">
+      <h2>Likes and Comments</h2>
+
+      <div class="like-row">
+        <button id="like-btn" class="like-btn" type="button">♡ Like</button>
+        <span id="like-count">0 likes</span>
+      </div>
+
+      <p id="engage-hint" class="hint"></p>
+
+      <div id="comment-form" style="display:none;">
+        <textarea id="comment-text" rows="3" maxlength="500" placeholder="Write a question or comment (500 characters max)"></textarea>
+        <button id="comment-post" class="auth-btn" type="button">Post comment</button>
+      </div>
+
+      <div id="comment-list"></div>
+    </section>
+
     <p class="back-link"><a href="/study-notes.html">&larr; Back to Study Notes</a></p>
   </main>
 
@@ -418,5 +436,6 @@ ADD AX, 3</code></pre>
   </footer>
 
   <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/comments.js"></script>
 </body>
 </html>
