@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Hub | Computer Science & DIT</title>
+  <title>Student Hub | Computer Science &amp; DIT</title>
   <link rel="stylesheet" href="css/style.css">
-
 </head>
 <body>
 
@@ -22,35 +21,48 @@
   </header>
 
   <main>
-    <h1>Welcome to Student Hub</h1>
-    <p>A free place for college Computer Science and DIT students to find announcements, assignments, test schedules and study notes in one organized website.</p>
+    <section class="hero">
+      <h1>Welcome to Student Hub</h1>
+      <p>A free place for college Computer Science and DIT students to find announcements, assignments, test schedules and study notes in one organized website.</p>
+      <div class="hero-actions">
+        <a class="btn" href="study-notes.html">Start studying</a>
+        <a class="btn ghost" href="announcements.html">Latest announcements</a>
+      </div>
+    </section>
 
     <h2>What you can find here</h2>
 
-    <div class="card">
-      <strong>Announcements</strong>
-      <p>Important news from your teachers, such as class changes, holidays and deadlines. Check this page first each day.</p>
+    <div class="tile-grid">
+      <a class="tile" href="announcements.html">
+        <span class="tile-icon">📢</span>
+        <strong>Announcements</strong>
+        <p>Important news from your teachers, such as class changes, holidays and deadlines. Check this page first each day.</p>
+      </a>
+      <a class="tile" href="assignments.html">
+        <span class="tile-icon">📝</span>
+        <strong>Assignments</strong>
+        <p>Tasks given in class with clear instructions and submission dates, so you always know what is due.</p>
+      </a>
+      <a class="tile" href="tests-schedules.html">
+        <span class="tile-icon">🗓️</span>
+        <strong>Tests &amp; Schedules</strong>
+        <p>Test dates, syllabus coverage and timetables, so you can plan your revision early.</p>
+      </a>
+      <a class="tile" href="study-notes.html">
+        <span class="tile-icon">📚</span>
+        <strong>Study Notes</strong>
+        <p>Simple, step-by-step explanations of computer topics to help you understand and revise.</p>
+      </a>
     </div>
 
-    <div class="card">
-      <strong>Assignments</strong>
-      <p>Tasks given in class with clear instructions and submission dates, so you always know what is due.</p>
-    </div>
-
-    <div class="card">
-      <strong>Tests &amp; Schedules</strong>
-      <p>Test dates, syllabus coverage and timetables, so you can plan your revision early.</p>
-    </div>
-
-    <div class="card">
-      <strong>Study Notes</strong>
-      <p>Simple, step-by-step explanations of computer topics to help you understand and revise.</p>
-    </div>
+    <h2>How to get the most from Student Hub</h2>
+    <p>Sign in with your Google account (top right) to like notes and ask questions in the comments. Check Announcements daily, start assignments early, and use the Study Notes to revise before every test.</p>
   </main>
 
   <footer class="site-footer">
-    Student Hub,  a free educational website for CS and DIT students.
+    Student Hub, a free educational website for CS and DIT students.
   </footer>
- <script type="module" src="js/auth.js"></script>
+
+  <script type="module" src="js/auth.js"></script>
 </body>
 </html>
