@@ -243,3 +243,27 @@ pre code { background: none; padding: 0; }
   font-size: 0.85rem;
 }
 .comment-delete:hover { text-decoration: underline; }
+/* ---------- Teacher posting ---------- */
+.teacher-panel {
+  background: #fff;
+  border: 2px dashed var(--sky);
+  border-radius: 8px;
+  padding: 16px 22px;
+  margin: 16px 0;
+}
+.teacher-panel input[type="text"],
+.teacher-panel input[type="date"],
+.teacher-panel textarea {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+.teacher-panel label { display: block; margin-top: 8px; font-weight: 600; }
+
+.post-meta { color: #5b6b7c; font-size: 0.9rem; margin: 4px 0; }
+.post-body { white-space: pre-wrap; margin: 8px 0; }
